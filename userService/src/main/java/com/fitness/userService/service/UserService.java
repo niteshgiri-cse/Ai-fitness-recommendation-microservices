@@ -4,9 +4,7 @@ import com.fitness.userService.dto.RegisterRequest;
 import com.fitness.userService.dto.UserResponse;
 import com.fitness.userService.model.User;
 import com.fitness.userService.repository.UserRepository;
-import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -71,6 +69,6 @@ public class UserService {
 
     public Boolean existByUserId(String userId) {
         log.info("Calling User Validation API for userId: {}", userId);
-        return repository.existsByKeycloakId(userId);
+        return repository.existsById(userId);
     }
 }
