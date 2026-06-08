@@ -1,14 +1,30 @@
 spring:
   application:
-    name: activityService
+    name: ACTIVITYSERVICE
 
   data:
     mongodb:
-      url: mongodb://localhost:27017/aiactivityfitness
-      database: aiactivityfitness
-eureka:
-  client:
-    serviceUrl:
-      defaultZone: http://localhost:8761/eureka/
+      uri: mongodb://localhost:27017/aiactivityfitness
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
 server:
   port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+app:
+  kafka:
+    topic-name: activity-events

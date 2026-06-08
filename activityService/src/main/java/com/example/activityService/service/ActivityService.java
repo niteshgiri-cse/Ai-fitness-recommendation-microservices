@@ -5,6 +5,9 @@ import com.example.activityService.dto.ActivityResponse;
 import com.example.activityService.model.Activity;
 import com.example.activityService.repository.ActivityRepository;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,8 +16,11 @@ public class ActivityService {
 
     private final ActivityRepository activityRepository;
     private final UserValidationService userValidationService;
+    private final KafkaTemplate<String,Activity> kafkaTemplate;
+    @Value("${app.kafka.topic-name}")
+    private String topicName;
     public ActivityResponse trackActivity(ActivityRequest request) {
-       Boolean isValidUser= userValidationService.validateUser(request.getUserId());
+       boolean isValidUser= userValidationService.validateUser(request.getUserId());
         if(!isValidUser) throw  new RuntimeException("Invalid user: "+request.getUserId());
         Activity activity= Activity.builder()
                 .userId(request.getUserId())
@@ -25,6 +31,12 @@ public class ActivityService {
                 .additionalMetrics(request.getAdditionalMetrics())
                 .build();
         Activity saveActivity=activityRepository.save(activity);
+
+        try{
+            kafkaTemplate.send(topicName, saveActivity.getUserId(),saveActivity);
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
         return mapToResponse(saveActivity);
     }
 

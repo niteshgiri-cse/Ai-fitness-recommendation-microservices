@@ -1,6 +1,6 @@
 spring:
   application:
-    name: userService
+    name: USERSERVICE
 
   datasource:
     url: jdbc:postgresql://localhost:5432/fitness-micro-user
@@ -13,9 +13,15 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-eureka:
-  client:
-    serviceUrl:
-      defaultZone: http://localhost:8761/eureka/
+
 server:
   port: 8081
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
