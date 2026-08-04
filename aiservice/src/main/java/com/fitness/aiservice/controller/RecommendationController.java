@@ -2,7 +2,6 @@ package com.fitness.aiservice.controller;
 
 import com.fitness.aiservice.model.Recommendation;
 import com.fitness.aiservice.service.RecommendationService;
-import jdk.jfr.consumer.RecordedMethod;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -21,6 +21,7 @@ public class Recommendation {
     private String id;
 
     private String activityId;
+    private String type;
     private String userId;
     private String recommendation;
 
